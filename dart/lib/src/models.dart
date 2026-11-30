@@ -56,18 +56,14 @@ class PremiumInfo {
 /// Response data for the Airline Lookup API.
 
 class AirlinelookupData {
-  AirlinelookupData0? 0;
+  List<AirlinelookupDataItem> items;
 
-  AirlinelookupData({
-    this.0,
-  });
+  AirlinelookupData(this.items);
 
-  factory AirlinelookupData.fromJson(Map<String, dynamic> json) => AirlinelookupData(
-      0: json['0'] != null ? AirlinelookupData0.fromJson(json['0']) : null,
-    );
+  factory AirlinelookupData.fromJson(dynamic json) => AirlinelookupData((json as List).map((e0) => AirlinelookupDataItem.fromJson(e0 as Map<String, dynamic>)).toList());
 }
 
-class AirlinelookupData0 {
+class AirlinelookupDataItem {
   String? name;
   dynamic alias;
   String? iata;
@@ -80,7 +76,7 @@ class AirlinelookupData0 {
   bool? islowcost;
   String? logourl;
 
-  AirlinelookupData0({
+  AirlinelookupDataItem({
     this.name,
     this.alias,
     this.iata,
@@ -94,7 +90,7 @@ class AirlinelookupData0 {
     this.logourl,
   });
 
-  factory AirlinelookupData0.fromJson(Map<String, dynamic> json) => AirlinelookupData0(
+  factory AirlinelookupDataItem.fromJson(Map<String, dynamic> json) => AirlinelookupDataItem(
       name: json['name'],
       alias: json['alias'],
       iata: json['iata'],
